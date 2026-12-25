@@ -25,6 +25,11 @@ class PPTXSchemaValidator(BaseSchemaValidator):
         "tablestyleid": "tablestyles",
     }
 
+    UNIQUE_ID_REQUIREMENTS = {
+        **BaseSchemaValidator.UNIQUE_ID_REQUIREMENTS,
+        "cnvpr": ("id", "file"),
+    }
+
     def validate(self):
         if not self.validate_xml():
             return False
